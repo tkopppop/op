@@ -1,5 +1,2 @@
 code?
-
-  #include <stdlib.h>
-  #include <ctype.h>
-  
+f.u.c.k.
