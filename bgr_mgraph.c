@@ -1,6 +1,6 @@
 /* x90c author. (to)dall.
  *
- * sudo apt install libfreetype-dev fonts-nanum pkg-config
+ * libfont: libfreetype-dev fonts-nanum pkg-config
  *
  */
 #include <errno.h>
