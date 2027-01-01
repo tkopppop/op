@@ -22,11 +22,12 @@
 #include <time.h>
 #include "./fse.c"
 #include "./strtoo.c"
-#include FT_FREETYPE_H
+include FT_FREETYPE_H
 #define SCR_WIDTH  1024
 #define SCR_HEIGHT  768
 #define LONG_BITS (8 * sizeof(long))
 #define NLONGS(x) (((x) + LONG_BITS - 1) / LONG_BITS)
+#define CONCERT const
 typedef struct {
 int fd;
 unsigned char *mem;
@@ -46,33 +47,33 @@ int ready;
 } Text;
 static Text text;
 /*proto types*/
-static int put_bmp_file(const char *filename, int x, int y, int width, int height);
-static int fb_open(FB *fb, const char *dev);
+static int put_bmp_file( CONCERT char *filename, int x, int y, int width, int height);
+static int fb_open(FB *fb,  char *dev);
 static void fb_close(FB *fb);
-static unsigned int fb_pack(const FB *fb, unsigned char r, unsigned char g, unsigned char b);
-static inline unsigned char *fb_ptr(const FB *fb, int x, int y);
+static unsigned int fb_pack( FB *fb, unsigned char r, unsigned char g, unsigned char b);
+static inline unsigned char *fb_ptr( FB *fb, int x, int y);
 static void fb_putpixel(FB *fb, int x, int y, unsigned int px);
-static unsigned long fb_getpixel(const FB *fb, int x, int y);
+static unsigned long fb_getpixel( FB *fb, int x, int y);
 static void fb_rect(FB *fb, int x0, int y0, int w, int h, unsigned char r, unsigned char g, unsigned char b);
 static void fb_fill(FB *fb, unsigned char r, unsigned char g, unsigned char b);
-static int utf8_next(const unsigned char *s, unsigned int *cp);
-static int text_init(Text *t, FB *fb, const char *font_path, int px_size);
+static int utf8_next( unsigned char *s, unsigned int *cp);
+static int text_init(Text *t, FB *fb,  char *font_path, int px_size);
 static void text_done(Text *t);
 static void text_color(Text *t, unsigned char fr, unsigned char fg, unsigned char fbcolor, unsigned char br, unsigned char bg, unsigned char bb);
-static void draw_bitmap(Text *t, const FT_Bitmap *bm, int x, int y);
-static int text_draw(Text *t, int x0, int y, const char *utf8);
+static void draw_bitmap(Text *t,  FT_Bitmap *bm, int x, int y);
+static int text_draw(Text *t, int x0, int y,  char *utf8);
 static void cursor_show(int x, int y);
 static void cursor_hide(void);
 static int find_mouse();
 static void cleanup(int sig);
-static const char *find_font(void);
+static  char *find_font(void);
 static void draw_status(int mx, int my, int l, int r, int m);
-static int is_number(const char *s);
-unsigned char to8(unsigned int pixel, const struct fb_bitfield *bf);
-int capture_screen(const char *fbdev, const char *out_path);
-int put_bmp_file(const char *filename, int x, int y, int width, int height);
+static int is_number( char *s);
+unsigned char to8(unsigned int pixel,  struct fb_bitfield *bf);
+int capture_screen( char *fbdev,  char *out_path);
+int put_bmp_file( char *filename, int x, int y, int width, int height);
 /* framebuffer, FREETYPE font */
-static int fb_open(FB *fb, const char *dev){
+static int fb_open(FB *fb,  char *dev){
 fb->fd = open(dev, O_RDWR);
 ioctl(fb->fd, FBIOGET_VSCREENINFO, &fb->vi);
 ioctl(fb->fd, FBIOGET_FSCREENINFO, &fb->fi);
@@ -89,13 +90,13 @@ static void fb_close(FB *fb){
 if (fb->mem) { munmap(fb->mem, fb->size); fb->mem = NULL; }
 if (fb->fd >= 0) { close(fb->fd); fb->fd = -1; }
 }
-static unsigned int fb_pack(const FB *fb, unsigned char r, unsigned char g, unsigned char b){
-const struct fb_var_screeninfo *v = &fb->vi;
+static unsigned int fb_pack( FB *fb, unsigned char r, unsigned char g, unsigned char b){
+ struct fb_var_screeninfo *v = &fb->vi;
 return ((unsigned int)(r >> (8 - v->red.length))   << v->red.offset)   |
 ((unsigned int)(g >> (8 - v->green.length)) << v->green.offset) |
 ((unsigned int)(b >> (8 - v->blue.length))  << v->blue.offset);
 }
-static inline unsigned char *fb_ptr(const FB *fb, int x, int y){
+static inline unsigned char *fb_ptr( FB *fb, int x, int y){
 return fb->mem + (size_t)(y + fb->vi.yoffset) * fb->fi.line_length +
 (size_t)(x + fb->vi.xoffset) * (fb->vi.bits_per_pixel / 8);
 }
@@ -109,14 +110,14 @@ case 24: p[0] = px & 0xff; p[1] = (px >> 8) & 0xff; p[2] = (px >> 16) & 0xff; br
 case 32: *(unsigned int *)p = px; break;
 }
 }
-static unsigned long fb_getpixel(const FB *fb, int x, int y){
+static unsigned long fb_getpixel( FB *fb, int x, int y){
 if (x < 0 || y < 0 || x >= (int)fb->vi.xres || y >= (int)fb->vi.yres)
 return 0;
-const unsigned char *p = fb_ptr(fb, x, y);
+ unsigned char *p = fb_ptr(fb, x, y);
 switch (fb->vi.bits_per_pixel) {
-case 16: return *(const uint16_t *)p;
+case 16: return *( uint16_t *)p;
 case 24: return p[0] | (p[1] << 8) | (p[2] << 16);
-default: return *(const uint32_t *)p;
+default: return *( uint32_t *)p;
 }
 }
 static void fb_rect(FB *fb, int x0, int y0, int w, int h, 
@@ -129,7 +130,7 @@ fb_putpixel(fb, x, y, px);
 static void fb_fill(FB *fb, unsigned char r, unsigned char g, unsigned char b){
 fb_rect(fb, 0, 0, fb->vi.xres, fb->vi.yres, r, g, b);
 }
-static int utf8_next(const unsigned char *s, unsigned int *cp){
+static int utf8_next( unsigned char *s, unsigned int *cp){
 if (s[0] < 0x80) { *cp = s[0]; return 1; }
 if ((s[0] & 0xE0) == 0xC0 && (s[1] & 0xC0) == 0x80) {
 *cp = ((s[0] & 0x1F) << 6) | (s[1] & 0x3F);
@@ -148,7 +149,7 @@ return 4;
 *cp = 0xFFFD;
 return 1;
 }
-static int text_init(Text *t, FB *fb, const char *font_path, int px_size){
+static int text_init(Text *t, FB *fb,  char *font_path, int px_size){
 t->fb = fb;
 t->ready = 0;
 FT_Init_FreeType(&t->lib);
@@ -174,7 +175,7 @@ static void text_color(Text *t, unsigned char fr, unsigned char fg, unsigned cha
 t->fg[0] = fr; t->fg[1] = fg; t->fg[2] = fbcolor;
 t->bg[0] = br; t->bg[1] = bg; t->bg[2] = bb;
 }
-static void draw_bitmap(Text *t, const FT_Bitmap *bm, int x, int y){
+static void draw_bitmap(Text *t,  FT_Bitmap *bm, int x, int y){
 for (unsigned row = 0; row < bm->rows; row++) {
 for (unsigned col = 0; col < bm->width; col++) {
 unsigned int a;
@@ -192,8 +193,8 @@ fb_putpixel(t->fb, x + col, y + row, fb_pack(t->fb, r, g, b));
 }
 }
 }
-static int text_draw(Text *t, int x0, int y, const char *utf8){
-const unsigned char *s = (const unsigned char *)utf8;
+static int text_draw(Text *t, int x0, int y,  char *utf8){
+ unsigned char *s = ( unsigned char *)utf8;
 int x = x0;
 while (*s) {
 unsigned int cp;
@@ -218,7 +219,7 @@ return y + t->line_height;
 }
 #define MCW 14
 #define MCH 16 
-static const unsigned char cursor[MCH][MCW] = {
+static  unsigned char cursor[MCH][MCW] = {
 {1,0,0,0,0,0,0,0,0,0,0,0,0,0},
 {1,1,0,0,0,0,0,0,0,0,0,0,0,0},
 {1,1,1,0,0,0,0,0,0,0,0,0,0,0},
@@ -262,7 +263,7 @@ static struct termios oldt;
 static struct input_absinfo absx, absy;
 static int term_saved = 0;
 static int is_abs = 0;
-static int test_bit(int bit, const unsigned long *a)
+static int test_bit(int bit,  unsigned long *a)
 {
 return (a[bit / LONG_BITS] >> (bit % LONG_BITS)) & 1;
 }
@@ -315,7 +316,7 @@ if (mouse_fd >= 0) close(mouse_fd);
 if (term_saved) tcsetattr(STDIN_FILENO, TCSANOW, &oldt);
 exit(0);
 }
-static const char *default_fonts[] = {
+static  char *default_fonts[] = {
 "/usr/share/fonts/truetype/nanum/NanumGothic.ttf",
 "/usr/share/fonts/truetype/nanum/NanumBarunGothic.ttf",
 "/usr/share/fonts/nanum/NanumGothic.ttf",
@@ -324,7 +325,7 @@ static const char *default_fonts[] = {
 "/usr/share/fonts/truetype/unifont/unifont.ttf",
 NULL
 };
-static const char *find_font(void)
+static  char *find_font(void)
 {
 for (int i = 0; default_fonts[i]; i++)
 if (access(default_fonts[i], R_OK) == 0)
@@ -345,15 +346,15 @@ snprintf(buf, sizeof(buf), "X=%4d Y=%4d  L=%d R=%d M=%d", mx, my, l, r, m);
 text_draw(&text, 20, y0 + 5, buf);
 cursor_show(mx, my);
 }
-static int is_number(const char *s){
+static int is_number( char *s){
 if (!s || !*s) return 0;
 for (; *s; s++) if (*s < '0' || *s > '9') return 0;
 return 1;
 }
 int main(int argc, char **argv){
 struct termios newt;
-const char *font = NULL;
-const char *dev  = "/dev/fb0";
+ char *font = NULL;
+ char *dev  = "/dev/fb0";
 int size = 24;
 int sw, sh;
 int y = 0;
@@ -558,7 +559,7 @@ unsigned int    biClrUsed;
 unsigned int    biClrImportant;
 } BmpInfoHeader;
 #pragma pack(pop)
-unsigned char to8(unsigned int pixel, const struct fb_bitfield *bf){
+unsigned char to8(unsigned int pixel,  struct fb_bitfield *bf){
 unsigned int len = bf->length, v;
 if (len == 0) return 0;
 v = (pixel >> bf->offset) & ((1u << len) - 1u);
@@ -566,7 +567,7 @@ if (len == 8) return (unsigned char)v;
 if (len > 8) return (unsigned char)(v >> (len - 8));
 return (unsigned char)((v * 255u) / ((1u << len) - 1u));
 }
-int capture_screen(const char *fbdev, const char *out_path){
+int capture_screen( char *fbdev,  char *out_path){
 struct fb_var_screeninfo vinfo;
 struct fb_fix_screeninfo finfo;
 char autoname[64];
@@ -631,7 +632,7 @@ fprintf(stderr, "헤더 쓰기 실패: %s\n", strerror(errno));
 goto out;
 }
 for (int y = (int)H - 1; y >= 0; y--) {
-const unsigned char *src = fbmem + fb_start + (int)y * finfo.line_length;
+ unsigned char *src = fbmem + fb_start + (int)y * finfo.line_length;
 for (unsigned int x = 0; x < W; x++) {
 unsigned int pix = 0;
 memcpy(&pix, src + (int)x * BPP, BPP);
@@ -654,7 +655,7 @@ munmap(fbmem, maplen);
 close(fd);
 return ret;
 }
-int put_bmp_file(const char *filename, int x, int y, int width, int height){
+int put_bmp_file( CONCERT char *filename, int x, int y, int width, int height){
 int fb_fd = -1, bmp_fd = -1;
 struct fb_var_screeninfo vinfo;
 struct fb_fix_screeninfo finfo;
