@@ -10,7 +10,7 @@ korean hacker list.<br>
 7. [local]  [15-1] korean 15st 1st hacker(world 20000000 st hacker: not global hacker): park started hacking from 2003. (newbie) now? not elite hacker.(general public) tv x<br>
 ...
 
-see me firstly. it. i'm the god driven pioneer hacker around world of koreans.
+see me firstly. it. i'm the god driven pioneer hacker around world of people.
 to be continue...
 
 
