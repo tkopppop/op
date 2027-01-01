@@ -5,7 +5,7 @@ korean hacker list.<br>
 2. [global] [1-2] oh tae ho (ohara) postech.... korean 1st generation 3st hacker(world 6st hacker) ... <br><br>
 3. [global] [3-1] oh jung ook. ... <br><br>
 4. [global] [6-5] you dong hoon(x82) korean 6(7)st 5st hacker(world 130 about hacker) ... <br>
-5. [local]  [7-1] hong min pyo(scturbo) korean 7st 1st hacker(world 2000000... hacker)(wowhacker 1st special member(operator)'(general public) ... television show turned to him (wowhacker leader fameus man in korea)<br><br>
+5. [local]  [7-1] hong min pyo(scturbo) korean 7st 1st hacker(world 2000000... hacker)(wowhacker 1st special member(operator)'(general public) ... television show turned to him (wowhacker leader famous man in korea)<br><br>
 6. [global] [8-4] korean 8st 4st hacker(world 200 more st hacker): lee hacker started hacking from 1994.(newbie) (korean hacker community 'wowhacker' 2st special member)(from started local hacker - general public) tv o after becoming global hacker.<br><br>
 7. [local]  [15-1] korean 15st 1st hacker(world 20000000 st hacker: not global hacker): park started hacking from 2003. (newbie) now? not elite hacker.(general public) tv x<br>
 ...
