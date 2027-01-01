@@ -22,3 +22,5 @@ fedora core 2 3 4 exploit = i made FC 2, 3, 4 versions <b>exec-shiled bypass tec
 aix bug = historically i known aix's calender app's buffer overflow. i made the exploit and upload the zdi. but it's korean and no money paid to me. sad.<br>
 IE 8? 9? ASLR, DEP mitigation bypass... dan rosenberg's blog has my reversing and exploiting the IE 8 mitigation bypass it's '<b>pivoting attack</b>''s first naming trys and kernel also used the pivoting attack.<br>
 (ASLR&DEP bypass)<br>
+
+1798771300
