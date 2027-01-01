@@ -1,7 +1,7 @@
 korean hacker list.<br>
 <br>
 [senior to junior korean hackers list of from korean]<br>
-1. [global hacker] [1-1] korean 1st generation 1st hacker(world 6st hacker): me started hacker from my mom's baby. and started 1998, 2004(format string bug exploit writing) to become a pioneer hacker (global hacker elite)<br>
+1. [global hacker] [1-1] korean 1st generation 1st hacker(world 6st hacker): me started hacker from my mom's baby. and started 1991, 1994(format string bug exploit writing) to become a pioneer hacker (global hacker elite)<br>
 2. [global hacker] [1-2] oh tae ho (ohara) postech.... korean 1st generation 3st hacker(world 6st hacker) ... <br><br>
 3. [global hacker] [3-1] oh jung ook. ... <br><br>
 4. [global hacker][6-3] you dong hoon(x82) korean 6(7)st 5st hacker(world 130 about hacker) ... <br>
